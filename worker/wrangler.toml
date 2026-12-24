@@ -1,0 +1,13 @@
+name = "bit-part-young-stats"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://bit-part-young.github.io"
+# Optional: set a random secret via `npx wrangler secret put HASH_SALT`
+# for stronger visitor-hash privacy.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "homepage-stats"
+database_id = "a37ea9e0-4e77-4827-81c2-d3d9e6f597ad"

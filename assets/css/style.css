@@ -25,6 +25,10 @@
   --avatar-ring: transparent;
   --hover-surface: rgba(0, 0, 0, 0.05);
   --selection-bg: rgba(88, 135, 252, 0.18);
+  --panel-bg: rgba(255, 255, 255, 0.94);
+  --panel-border: rgba(0, 0, 0, 0.08);
+  --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --muted: rgba(33, 37, 41, 0.58);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -39,6 +43,10 @@
   --avatar-ring: rgba(255, 255, 255, 0.14);
   --hover-surface: rgba(255, 255, 255, 0.08);
   --selection-bg: rgba(0, 114, 255, 0.28);
+  --panel-bg: rgba(34, 34, 34, 0.94);
+  --panel-border: rgba(255, 255, 255, 0.12);
+  --panel-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  --muted: rgba(255, 255, 255, 0.56);
 }
 
 *, *::before, *::after {
@@ -217,10 +225,22 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
-#colormode {
+.corner-actions {
   position: fixed;
   bottom: 1rem;
   right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  z-index: 20;
+}
+
+.stats-widget {
+  position: relative;
+}
+
+#stats-btn,
+#colormode {
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
@@ -235,11 +255,119 @@ body {
   transition: color 0.25s ease, background-color 0.25s ease, transform 0.3s var(--ease-out);
 }
 
+#stats-btn:hover,
+#stats-btn:focus-visible,
+.stats-widget.is-open #stats-btn {
+  background-color: var(--hover-surface);
+  color: var(--accent);
+  outline: none;
+}
+
 #colormode:hover,
 #colormode:focus-visible {
   background-color: var(--hover-surface);
   transform: rotate(15deg);
   outline: none;
+}
+
+.stats-panel {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  right: -2.75rem;
+  min-width: 196px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: left;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.18s ease, transform 0.2s var(--ease-out), visibility 0.18s ease;
+}
+
+/* Invisible hover bridge between button and panel */
+.stats-panel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 0.6rem;
+}
+
+.stats-widget.is-open .stats-panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .stats-widget:hover .stats-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+.stats-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.stats-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stats-metric-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.stats-metric-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.stats-divider {
+  height: 1px;
+  margin: 0.6rem 0;
+  background-color: var(--panel-border);
+}
+
+.stats-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.stats-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: var(--muted);
+}
+
+.stats-count {
+  color: var(--text);
+  font-weight: 700;
 }
 
 @keyframes fadeUp {
@@ -275,10 +403,21 @@ body {
     font-size: 0.85rem;
   }
 
-  #colormode {
+  .corner-actions {
     top: calc(1rem + env(safe-area-inset-top, 0px));
     right: 1rem;
     bottom: auto;
+  }
+
+  .stats-panel {
+    top: calc(100% + 0.5rem);
+    bottom: auto;
+    transform: translateY(-6px);
+  }
+
+  .stats-panel::after {
+    top: auto;
+    bottom: 100%;
   }
 }
 

@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS stats (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS visitors (
+  hash TEXT PRIMARY KEY,
+  first_seen INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS recent_events (
+  event_key TEXT PRIMARY KEY,
+  last_at INTEGER NOT NULL
+);
