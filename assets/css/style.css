@@ -1,3 +1,19 @@
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-700-latin.woff2") format("woff2");
+}
+
 :root {
   --bg: #ffffff;
   --text: #212529;
@@ -5,7 +21,8 @@
   --accent: #5887fc;
   --tooltip-bg: #111111;
   --tooltip-text: #ffffff;
-  --ring: rgba(0, 0, 0, 0.08);
+  --avatar-bg: transparent;
+  --avatar-ring: transparent;
   --hover-surface: rgba(0, 0, 0, 0.05);
   --selection-bg: rgba(88, 135, 252, 0.18);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -18,7 +35,8 @@
   --accent: #0072ff;
   --tooltip-bg: #0a0a0a;
   --tooltip-text: #ffffff;
-  --ring: rgba(255, 255, 255, 0.12);
+  --avatar-bg: #ebe8e1;
+  --avatar-ring: rgba(255, 255, 255, 0.14);
   --hover-surface: rgba(255, 255, 255, 0.08);
   --selection-bg: rgba(0, 114, 255, 0.28);
 }
@@ -88,16 +106,17 @@ body {
 .logo {
   width: 4.5rem;
   height: 4.5rem;
+  padding: 4px;
   border-radius: 50%;
-  object-fit: cover;
+  object-fit: contain;
   flex-shrink: 0;
-  box-shadow: 0 0 0 1px var(--ring);
-  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  background-color: var(--avatar-bg);
+  box-shadow: 0 0 0 1px var(--avatar-ring);
+  transition: transform 0.35s var(--ease-out), background-color 0.25s ease, box-shadow 0.35s var(--ease-out);
 }
 
 .logo:hover {
-  transform: scale(1.04);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16), 0 0 0 1px var(--ring);
+  transform: scale(1.05);
 }
 
 .logo-text {

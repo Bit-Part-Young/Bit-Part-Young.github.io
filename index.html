@@ -12,9 +12,6 @@
   <meta property="og:description" content="Nobody's Homepage">
   <meta property="og:url" content="https://bit-part-young.github.io/">
   <link rel="icon" href="./assets/img/face.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
   <link rel="stylesheet" href="./assets/css/style.css">
   <title>小小角色</title>
   <script>
@@ -39,6 +36,9 @@
         }
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
+      var isZh = /^zh\b/i.test((navigator.language || (navigator.languages && navigator.languages[0]) || ''));
+      document.documentElement.lang = isZh ? 'zh-CN' : 'en';
+      document.title = isZh ? '小小角色' : 'Nobody';
     })();
   </script>
 </head>
