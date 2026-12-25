@@ -48,7 +48,101 @@
 
     <main role="main" class="inner">
       <div class="logo-group">
-        <img class="logo" src="./assets/img/face.png" alt="小小角色" width="72" height="72">
+        <div class="logo" id="avatar">
+          <svg class="logo-hair" viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <clipPath id="hair-clip-left">
+                <rect x="0" y="0" width="195" height="320"/>
+              </clipPath>
+              <clipPath id="hair-clip-top">
+                <rect x="195" y="0" width="195" height="175"/>
+              </clipPath>
+              <clipPath id="hair-clip-right">
+                <polygon points="390,0 512,0 512,330 375,330 375,175 390,175"/>
+              </clipPath>
+            </defs>
+            <g transform="translate(145 162)">
+              <g class="hair-tuft" data-tuft="left">
+                <g transform="translate(-145 -162)" clip-path="url(#hair-clip-left)">
+                  <image href="./assets/img/face-hair.png" width="512" height="512"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(265 112)">
+              <g class="hair-tuft" data-tuft="top">
+                <g transform="translate(-265 -112)" clip-path="url(#hair-clip-top)">
+                  <image href="./assets/img/face-hair.png" width="512" height="512"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(408 200)">
+              <g class="hair-tuft" data-tuft="right">
+                <g transform="translate(-408 -200)" clip-path="url(#hair-clip-right)">
+                  <image href="./assets/img/face-hair.png" width="512" height="512"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <img class="logo-img" src="./assets/img/face-base.png" alt="小小角色" width="72" height="72">
+          <svg class="logo-eyes" viewBox="0 0 512 512" aria-hidden="true">
+            <defs>
+              <clipPath id="eye-clip-left">
+                <polygon points="140,212 145,210 150,207 155,204 160,203 165,203 170,202 175,203 180,203 185,204 190,205 195,205 200,206 205,206 210,206 215,206 220,207 225,207 230,208 235,209 240,211 244,217 240,225 235,229 230,232 225,235 220,239 215,241 210,244 205,246 200,247 195,247 190,247 185,247 180,246 175,244 170,242 165,238 160,235 155,232 150,228 145,223 140,213"/>
+              </clipPath>
+              <clipPath id="eye-clip-right">
+                <polygon points="297,206 300,202 305,202 310,201 315,200 320,198 325,197 330,197 335,196 340,195 345,195 350,196 355,196 360,197 365,197 370,198 375,199 380,199 385,199 390,200 395,201 400,205 395,206 390,222 385,227 380,230 375,233 370,237 365,238 360,240 355,241 350,241 345,241 340,240 335,238 330,236 325,232 320,230 315,226 310,221 305,217 300,212"/>
+              </clipPath>
+              <clipPath id="front-hair-left">
+                <rect x="85" y="205" width="50" height="75"/>
+              </clipPath>
+              <clipPath id="front-hair-top">
+                <rect x="210" y="105" width="65" height="40"/>
+              </clipPath>
+              <clipPath id="front-hair-right">
+                <rect x="375" y="210" width="48" height="72"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#eye-clip-left)">
+              <g transform="translate(155 214)">
+                <g class="eye-pupil" data-eye="left">
+                  <circle r="13" fill="#111111"/>
+                  <path d="M-12,-4 C-14,-13 2,-16 10,-10 C17,-4 15,11 4,14 C-7,17 -16,7 -12,-4 Z" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="-2" cy="-3" r="3.2" fill="#ffffff"/>
+                </g>
+              </g>
+            </g>
+            <g clip-path="url(#eye-clip-right)">
+              <g transform="translate(337 225)">
+                <g class="eye-pupil" data-eye="right">
+                  <circle r="14" fill="#111111"/>
+                  <path d="M-13,-3 C-14,-13 3,-17 11,-10 C18,-3 15,12 3,15 C-8,17 -16,8 -13,-3 Z" fill="none" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>
+                  <circle cx="-2" cy="-3" r="3.4" fill="#ffffff"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(105 215)">
+              <g class="hair-tuft" data-tuft="front-left">
+                <g transform="translate(-105 -215)" clip-path="url(#front-hair-left)">
+                  <image href="./assets/img/face-hair-front.png" width="512" height="512"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(244 113)">
+              <g class="hair-tuft" data-tuft="front-top">
+                <g transform="translate(-244 -113)" clip-path="url(#front-hair-top)">
+                  <image href="./assets/img/face-hair-front.png" width="512" height="512"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(405 219)">
+              <g class="hair-tuft" data-tuft="front-right">
+                <g transform="translate(-405 -219)" clip-path="url(#front-hair-right)">
+                  <image href="./assets/img/face-hair-front.png" width="512" height="512"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+        </div>
         <div class="logo-text">
           <p class="logo-text-up">Nobody</p>
           <h1 class="logo-text-down">小小角色</h1>
@@ -137,5 +231,7 @@
 
   <script src="./assets/js/theme.js" defer></script>
   <script src="./assets/js/stats.js" defer></script>
+  <script src="./assets/js/eyes.js" defer></script>
+  <script src="./assets/js/hair.js" defer></script>
 </body>
 </html>
